@@ -8,6 +8,25 @@ loaded on demand and vendored locally — there is no CDN and no server.
 
 MIT licensed.
 
+## Try it
+
+The live version runs at [withnate.co.uk/tools/raster-to-svg](https://withnate.co.uk/tools/raster-to-svg/). Nothing is uploaded: the file stays in your browser.
+
+## Run it locally
+
+Needs Node.js 20 or newer and git.
+
+```bash
+git clone https://github.com/N-Graves/withnate-raster-to-svg.git
+cd withnate-raster-to-svg
+npm ci
+npm run demo
+```
+
+Then open http://localhost:4177/demo/ . The demo page is `demo/index.html`, served with the freshly built files from `dist/`.
+
+To use it on your own site, run `npm run build`, copy the contents of `dist/` to your site, and add the markup described under Integration below.
+
 ## Real paths, not a raster in a wrapper
 
 The trap in this category is that plenty of "converters" hand back an SVG with the original bitmap
@@ -153,6 +172,17 @@ The analysis also stopped copying the SVG to measure it. `TextEncoder().encode(s
 about, so byte length is counted directly and matches are counted without collecting them. Pinned by
 tests that check both against `TextEncoder` on multi-byte and astral characters.
 
+## Commands
+
+| Command | What it does |
+|---|---|
+| `npm run build` | Build into `dist/` |
+| `npm run test` | Run the tests |
+| `npm run lint` | Type-check (`tsc --noEmit`) |
+| `npm run smoke` | Build, then run the smoke check against the built output |
+| `npm run demo` | Build, then serve the demo page locally |
+| `npm run vendor` | Refresh the vendored third-party code |
+
 ## Testing
 
 ```bash
@@ -170,6 +200,10 @@ exactly once** — the local binary and nothing else.
 [`@nasdigitaluk/withnate-tool-core`](https://github.com/N-Graves/withnate-tool-core) for file intake
 and mounting, and [vtracer](https://github.com/visioncortex/vtracer) (MIT OR Apache-2.0) for the
 tracing itself.
+
+## Contributing and security
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to report a problem or send a change, and [SECURITY.md](SECURITY.md) for reporting a vulnerability privately. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## Licence
 
