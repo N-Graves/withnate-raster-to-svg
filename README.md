@@ -1,5 +1,7 @@
 # withnate-raster-to-svg
 
+[![CI](https://github.com/N-Graves/withnate-raster-to-svg/actions/workflows/ci.yml/badge.svg)](https://github.com/N-Graves/withnate-raster-to-svg/actions/workflows/ci.yml)
+
 Turn a PNG or JPEG into a real vector SVG — actual path nodes, ready for Cricut, Silhouette or any
 cutting machine.
 
